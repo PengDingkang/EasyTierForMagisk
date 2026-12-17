@@ -5,3 +5,4 @@ easytier-core
 easytier-cli
 package-list.txt
 __pycache__/
+tmp/
