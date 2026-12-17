@@ -1,3 +1,10 @@
+# EasyTier For Magisk v1.2.1
+
+- Set the default TUN interface name to `etm0` (`dev_name = "etm0"` under `[flags]`) in the default `config.toml` template to avoid banking and risk-control apps flagging active `tun*` interfaces as network risks.
+- Document the `[flags] dev_name` setting in `README.md`, including manual update guidance for existing users whose `/data/adb/easytier/config/config.toml` is preserved across upgrades.
+
+Core version: `v2.6.4`
+
 # EasyTier For Magisk v1.2.0
 
 **Upgrade notice: shell command mounting defaults to OFF for new installs and legacy upgrades without a saved preference.** After reboot, use `/data/adb/easytier/easytier` from a root shell and update scripts that relied on short command names. Previously saved mount choices are preserved.
