@@ -13,6 +13,7 @@ network_secret = "pw"
 uri = "tcp://YOUR_SERVER_IP:11010"
 
 [flags]
+dev_name = "etm0"
 default_protocol = "udp"
 enable_encryption = true
 enable_ipv6 = false

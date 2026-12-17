@@ -119,10 +119,17 @@ network_secret = "mysecret"
 uri = "tcp://YOUR_SERVER_IP:11010"
 
 [flags]
+dev_name = "etm0"
 default_protocol = "udp"
 enable_encryption = true
 mtu = 1300
 ```
+
+> **关于默认网卡名 `dev_name = "etm0"`：**
+>
+> - 默认模板在 `[flags]` 下设置了 `dev_name = "etm0"`（替代默认的 `tun0`），可避免部分银行或风控类 App 因检测到处于启用状态的 `tun*` 网卡而报错「网络环境存在安全风险」。
+> - `dev_name` **必须**写在 `[flags]` 段内；写在 TOML 顶层会被 `easytier-core` 静默忽略。
+> - 升级或重刷模块不会覆盖已有的 `/data/adb/easytier/config/config.toml`。旧版升级用户如需规避此类检测，请手动在 `[flags]` 段添加 `dev_name = "etm0"`（或其他非 `tun*` / `tap*` / `ppp*` 的网卡名）并重启 EasyTier 服务。
 
 ## 核心来源与构建
 
